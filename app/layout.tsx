@@ -1,6 +1,5 @@
 import "./globals.css";
 import NavBar from "./components/NavBar";
-import ThemeProviders from "./components/ThemeProvider";
 
 export default function RootLayout({
   children,
@@ -8,12 +7,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProviders>
-          <NavBar />
-          {children}
-        </ThemeProviders>
+        <NavBar />
+        {children}
       </body>
     </html>
   );
