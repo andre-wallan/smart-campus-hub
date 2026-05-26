@@ -1,10 +1,6 @@
 import "./globals.css";
 import NavBar from "./components/NavBar";
-
-export const metadata = {
-  title: "Smart Campus Hub",
-  description: "University student platform",
-};
+import ThemeProviders from "./components/ThemeProvider";
 
 export default function RootLayout({
   children,
@@ -14,8 +10,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <NavBar />
-        {children}
+        <ThemeProviders>
+          <NavBar />
+          {children}
+        </ThemeProviders>
       </body>
     </html>
   );

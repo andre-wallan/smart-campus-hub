@@ -1,61 +1,39 @@
-import { students } from "../../data/students";
-import Image from "next/image";
+"use client";
 
-export default async function StudentProfile({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
+import { useState } from "react";
 
-  const student = students.find((s) => s.id === id);
+export default function Messages() {
+  const [message, setMessage] = useState("");
+  const [messages, setMessages] = useState<string[]>([]);
 
-  if (!student) {
-    return (
-      <div className="p-10 text-center text-red-500">
-        Student not found
-      </div>
-    );
-  }
+  const sendMessage = () => {
+    if (!message) return;
+    setMessages([...messages, message]);
+    setMessage("");
+  };
 
   return (
-    <main className="min-h-screen bg-gray-100 flex items-center justify-center p-8">
-      
-      <div className="bg-white shadow-2xl rounded-2xl max-w-xl w-full overflow-hidden">
+    <div className="p-4">
+      <h2 className="text-xl font-bold">Student Messages</h2>
 
-        <Image
-          src={student.image}
-          alt={student.name}
-          width={600}
-          height={400}
-          className="w-full h-80 object-cover"
-        />
+      <input
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        className="border p-2 w-full mt-2"
+        placeholder="Write a message..."
+      />
 
-        <div className="p-8">
+      <button onClick={sendMessage} className="bg-green-600 text-white mt-2 p-2">
+        Send
+      </button>
 
-          <h1 className="text-4xl font-bold text-blue-700">
-            {student.name}
-          </h1>
-
-          <p className="text-gray-600 mt-2">
-            {student.course}
+      <div className="mt-4">
+        {messages.map((m, i) => (
+          <p key={i} className="bg-gray-200 p-2 mt-1 rounded">
+            {m}
           </p>
-
-          <p className="text-gray-500">
-            Faculty of {student.faculty}
-          </p>
-
-          <p className="text-gray-400 mb-4">
-            {student.year}
-          </p>
-
-          <div className="bg-gray-100 p-4 rounded-xl italic text-gray-700">
-            "{student.message}"
-          </div>
-
-        </div>
+        ))}
       </div>
-
-    </main>
+    </div>
   );
 }
